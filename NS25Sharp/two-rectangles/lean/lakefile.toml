@@ -1,0 +1,14 @@
+name = "NSShort"
+version = "0.1.0"
+defaultTargets = ["NSShort"]
+
+[leanOptions]
+relaxedAutoImplicit = false
+
+[[require]]
+name = "NS25Lean"
+git = "https://github.com/stksk310/NS-P25-Lean"
+rev = "d37010782fdb59e6c40c801896fe82329b3b6c6d"
+
+[[lean_lib]]
+name = "NSShort"

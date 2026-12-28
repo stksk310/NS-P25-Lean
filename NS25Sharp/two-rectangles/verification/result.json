@@ -1,0 +1,528 @@
+{
+  "compiler": "Lean (version 4.34.0-rc1, x86_64-w64-windows-gnu, commit 3447a668783dbce1a8fdb97101dd067687b2b418, Release)",
+  "compiler_sha256": "12f2fa14016363697cdb4506439756bbd1bdff86bbe0e762c31445a11f9f58fa",
+  "scope": "Windows Lean, prebuilt pinned dependencies",
+  "pins": {
+    "NS25Lean": "d37010782fdb59e6c40c801896fe82329b3b6c6d",
+    "mathlib": "de5ce8a9a66a4aa68a9bdbb35b63a06d34d9ca11",
+    "plausible": "38e9c3ce15cbb63c92e90bb9a92e4eb82131f669",
+    "LeanSearchClient": "2bc7cf064315b26bc38dac2e9612fb581be9b75f",
+    "importGraph": "978b7ec9fbbf9a535114f1de8fe5b3778b358870",
+    "proofwidgets": "99e8adeea3c3cd86b6b79ba01a1383bf2d31d055",
+    "aesop": "c1c4362a130f12e632d252180a6c2a31d8fd4726",
+    "Qq": "3b55e9d00c6b0018e5d984eb011b6f93c09bd163",
+    "batteries": "01bc479e7432594821ba3fb0ca465211941de86d",
+    "Cli": "af8bc067a4cc6c6df472a68909a3f40b1c76c43e"
+  },
+  "checked_NS25Lean": 58,
+  "modules": {
+    "NSShort.Conn": {
+      "fingerprint": {
+        "source_sha256": "0249aef7ebf4eff97f0f5d83502209184da5e234e1c1118941e03a101421cc1e",
+        "imports": {},
+        "compiler": "12f2fa14016363697cdb4506439756bbd1bdff86bbe0e762c31445a11f9f58fa",
+        "args": [
+          "-j2",
+          "-DrelaxedAutoImplicit=false",
+          "-o",
+          "<build>\\NSShort\\Conn.olean",
+          "NSShort/Conn.lean"
+        ]
+      },
+      "exit": 0,
+      "seconds": 17.81,
+      "olean_sha256": "a7ca3412d379fb9043a4eeb034e5c6800abf0676077c689a94508b28d310f5fb",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0
+    },
+    "NSShort.Staircase": {
+      "fingerprint": {
+        "source_sha256": "6105f3933924c17b779a84430c16e31819d86d1e065d68af89e9f2236900c236",
+        "imports": {},
+        "compiler": "12f2fa14016363697cdb4506439756bbd1bdff86bbe0e762c31445a11f9f58fa",
+        "args": [
+          "-j2",
+          "-DrelaxedAutoImplicit=false",
+          "-o",
+          "<build>\\NSShort\\Staircase.olean",
+          "NSShort/Staircase.lean"
+        ]
+      },
+      "exit": 0,
+      "seconds": 41.47,
+      "olean_sha256": "82d1d59c084a68d2834eee618adc4491f6e26056ccfe55cfb82307eb15d6db7d",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0
+    },
+    "NSShort.Pivot": {
+      "fingerprint": {
+        "source_sha256": "10aa866b930aaefae02e6b44bd82ba6c78b71a9f33c9049bf7f81853dda9e60c",
+        "imports": {
+          "NSShort.Conn": "a7ca3412d379fb9043a4eeb034e5c6800abf0676077c689a94508b28d310f5fb",
+          "NSShort.Staircase": "82d1d59c084a68d2834eee618adc4491f6e26056ccfe55cfb82307eb15d6db7d"
+        },
+        "compiler": "12f2fa14016363697cdb4506439756bbd1bdff86bbe0e762c31445a11f9f58fa",
+        "args": [
+          "-j2",
+          "-DrelaxedAutoImplicit=false",
+          "-o",
+          "<build>\\NSShort\\Pivot.olean",
+          "NSShort/Pivot.lean"
+        ]
+      },
+      "exit": 0,
+      "seconds": 17.17,
+      "olean_sha256": "8cea3688b486a796bef70a1073776d61381f5bb798b3d2a17adf9571ec765a46",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0
+    },
+    "NSShort.Monomial": {
+      "fingerprint": {
+        "source_sha256": "e85dd73d0d46eab711486b2618286ab063ed90da17a76922fe60a4725769bfc9",
+        "imports": {
+          "NSShort.Pivot": "8cea3688b486a796bef70a1073776d61381f5bb798b3d2a17adf9571ec765a46"
+        },
+        "compiler": "12f2fa14016363697cdb4506439756bbd1bdff86bbe0e762c31445a11f9f58fa",
+        "args": [
+          "-j2",
+          "-DrelaxedAutoImplicit=false",
+          "-o",
+          "<build>\\NSShort\\Monomial.olean",
+          "NSShort/Monomial.lean"
+        ]
+      },
+      "exit": 0,
+      "seconds": 16.25,
+      "olean_sha256": "df8ca49e76784284b18be081f49f116ab511efc887a3ec5c5c8e2cf8e5c641bf",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0
+    },
+    "NSShort.Binomial": {
+      "fingerprint": {
+        "source_sha256": "9c4d13c038a4810a26d4f70f60e9a2c54c58e5ed08b7ac9c6ff6a787cea5890a",
+        "imports": {
+          "NSShort.Monomial": "df8ca49e76784284b18be081f49f116ab511efc887a3ec5c5c8e2cf8e5c641bf"
+        },
+        "compiler": "12f2fa14016363697cdb4506439756bbd1bdff86bbe0e762c31445a11f9f58fa",
+        "args": [
+          "-j2",
+          "-DrelaxedAutoImplicit=false",
+          "-o",
+          "<build>\\NSShort\\Binomial.olean",
+          "NSShort/Binomial.lean"
+        ]
+      },
+      "exit": 0,
+      "seconds": 21.72,
+      "olean_sha256": "e00f03126fbe8c10a17daaf1e939e1edf83625d4871b6ae4184ef7248db5148d",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0
+    },
+    "NSShort.Shapes": {
+      "fingerprint": {
+        "source_sha256": "0a0c37c98c43dcea0beb354da4fa4ad87e5f3935f86c86f8190ac1ebcc8e52a5",
+        "imports": {
+          "NSShort.Binomial": "e00f03126fbe8c10a17daaf1e939e1edf83625d4871b6ae4184ef7248db5148d"
+        },
+        "compiler": "12f2fa14016363697cdb4506439756bbd1bdff86bbe0e762c31445a11f9f58fa",
+        "args": [
+          "-j2",
+          "-DrelaxedAutoImplicit=false",
+          "-o",
+          "<build>\\NSShort\\Shapes.olean",
+          "NSShort/Shapes.lean"
+        ]
+      },
+      "exit": 0,
+      "seconds": 16.72,
+      "olean_sha256": "f5b4d023cae12260bb9e464eafb00e98d96137afa28215e60480dbe1e50439cf",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0
+    },
+    "NSShort.Extra": {
+      "fingerprint": {
+        "source_sha256": "2b6a8444c0d47935740b133742131f6faf8e834e2f99284be2f405a891c9a650",
+        "imports": {
+          "NSShort.Shapes": "f5b4d023cae12260bb9e464eafb00e98d96137afa28215e60480dbe1e50439cf"
+        },
+        "compiler": "12f2fa14016363697cdb4506439756bbd1bdff86bbe0e762c31445a11f9f58fa",
+        "args": [
+          "-j2",
+          "-DrelaxedAutoImplicit=false",
+          "-o",
+          "<build>\\NSShort\\Extra.olean",
+          "NSShort/Extra.lean"
+        ]
+      },
+      "exit": 0,
+      "seconds": 17.17,
+      "olean_sha256": "d3d995e3bd03cbae6adcaabedfd7b9e9b7c6097268215babe0ebf8c93a6ca769",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0
+    },
+    "NSShort.Exact": {
+      "fingerprint": {
+        "source_sha256": "80c6c7cdfed79014270f7d667977ed1bc7a854a35582f79e280092f300e5f77d",
+        "imports": {
+          "NSShort.Binomial": "e00f03126fbe8c10a17daaf1e939e1edf83625d4871b6ae4184ef7248db5148d"
+        },
+        "compiler": "12f2fa14016363697cdb4506439756bbd1bdff86bbe0e762c31445a11f9f58fa",
+        "args": [
+          "-j2",
+          "-DrelaxedAutoImplicit=false",
+          "-o",
+          "<build>\\NSShort\\Exact.olean",
+          "NSShort/Exact.lean"
+        ]
+      },
+      "exit": 0,
+      "seconds": 17.06,
+      "olean_sha256": "856376731a91174518b0dc0eb5b20cfbd2a08122415e566b511a341977e151f8",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0
+    },
+    "NSShort.Gap": {
+      "fingerprint": {
+        "source_sha256": "8d9783a36d7b44e5208cb22131d8c1dc9f99a56f5022ff166e76d05d3605aa0c",
+        "imports": {
+          "NSShort.Exact": "856376731a91174518b0dc0eb5b20cfbd2a08122415e566b511a341977e151f8"
+        },
+        "compiler": "12f2fa14016363697cdb4506439756bbd1bdff86bbe0e762c31445a11f9f58fa",
+        "args": [
+          "-j2",
+          "-DrelaxedAutoImplicit=false",
+          "-o",
+          "<build>\\NSShort\\Gap.olean",
+          "NSShort/Gap.lean"
+        ]
+      },
+      "exit": 0,
+      "seconds": 16.39,
+      "olean_sha256": "d780f1b47d5d8a281862c91acddf5efeae34ace13272431d4ad87b8bf067ecc6",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0
+    },
+    "NSShort.TopSlice": {
+      "fingerprint": {
+        "source_sha256": "ca4824f2d91ea54c8b15d66ae75a8c3e5bf8d17690428d17b90de75925d23ded",
+        "imports": {
+          "NSShort.Extra": "d3d995e3bd03cbae6adcaabedfd7b9e9b7c6097268215babe0ebf8c93a6ca769",
+          "NSShort.Gap": "d780f1b47d5d8a281862c91acddf5efeae34ace13272431d4ad87b8bf067ecc6"
+        },
+        "compiler": "12f2fa14016363697cdb4506439756bbd1bdff86bbe0e762c31445a11f9f58fa",
+        "args": [
+          "-j2",
+          "-DrelaxedAutoImplicit=false",
+          "-o",
+          "<build>\\NSShort\\TopSlice.olean",
+          "NSShort/TopSlice.lean"
+        ]
+      },
+      "exit": 0,
+      "seconds": 47.81,
+      "olean_sha256": "84a9ab6717c867822aca2b186e02f90fdab13dd5da5f2345d3fcd5714197df0e",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0
+    },
+    "NSShort.Mixed": {
+      "fingerprint": {
+        "source_sha256": "978f19a7803b96b6c7ff7492633f606a3f78030fe123cf6f74b7ca210767fa29",
+        "imports": {
+          "NSShort.TopSlice": "84a9ab6717c867822aca2b186e02f90fdab13dd5da5f2345d3fcd5714197df0e"
+        },
+        "compiler": "12f2fa14016363697cdb4506439756bbd1bdff86bbe0e762c31445a11f9f58fa",
+        "args": [
+          "-j2",
+          "-DrelaxedAutoImplicit=false",
+          "-o",
+          "<build>\\NSShort\\Mixed.olean",
+          "NSShort/Mixed.lean"
+        ]
+      },
+      "exit": 0,
+      "seconds": 17.25,
+      "olean_sha256": "15aa6b8b86a8fbd449242a71e39329b4a6ec0da95a4e229538532e5a84c498d6",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0
+    },
+    "NSShort.TwoRectangles": {
+      "fingerprint": {
+        "source_sha256": "63f86dd3049db4b1400dd76c7cbb40adb5973932650a7dd8baf94de105d0ab9e",
+        "imports": {
+          "NSShort.Mixed": "15aa6b8b86a8fbd449242a71e39329b4a6ec0da95a4e229538532e5a84c498d6"
+        },
+        "compiler": "12f2fa14016363697cdb4506439756bbd1bdff86bbe0e762c31445a11f9f58fa",
+        "args": [
+          "-j2",
+          "-DrelaxedAutoImplicit=false",
+          "-o",
+          "<build>\\NSShort\\TwoRectangles.olean",
+          "NSShort/TwoRectangles.lean"
+        ]
+      },
+      "exit": 0,
+      "seconds": 16.78,
+      "olean_sha256": "65f17163c344872cf8ff56a01416285f0211565fe5b9acdd9af4c7a3e5bc3777",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0
+    },
+    "NSShort.Corner": {
+      "fingerprint": {
+        "source_sha256": "4f1949ba5f589cf9effa55720846d29f7db0cf805ef15dd70e9b6ab4ce535b85",
+        "imports": {
+          "NSShort.TwoRectangles": "65f17163c344872cf8ff56a01416285f0211565fe5b9acdd9af4c7a3e5bc3777"
+        },
+        "compiler": "12f2fa14016363697cdb4506439756bbd1bdff86bbe0e762c31445a11f9f58fa",
+        "args": [
+          "-j2",
+          "-DrelaxedAutoImplicit=false",
+          "-o",
+          "<build>\\NSShort\\Corner.olean",
+          "NSShort/Corner.lean"
+        ]
+      },
+      "exit": 0,
+      "seconds": 16.56,
+      "olean_sha256": "793bf10d2db367902027dd6f62ff1f8c1bc5bd5636b481da8bfd934329183a21",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0
+    },
+    "NSShort.Rectangle": {
+      "fingerprint": {
+        "source_sha256": "a5161012b3a7c3a7588ba64059be63b826ec6af70014821dd42a830aa3fd1ad2",
+        "imports": {
+          "NSShort.Corner": "793bf10d2db367902027dd6f62ff1f8c1bc5bd5636b481da8bfd934329183a21"
+        },
+        "compiler": "12f2fa14016363697cdb4506439756bbd1bdff86bbe0e762c31445a11f9f58fa",
+        "args": [
+          "-j2",
+          "-DrelaxedAutoImplicit=false",
+          "-o",
+          "<build>\\NSShort\\Rectangle.olean",
+          "NSShort/Rectangle.lean"
+        ]
+      },
+      "exit": 0,
+      "seconds": 16.81,
+      "olean_sha256": "bab5ff86c3a30fa4ff52ae267a47b138c6093b13928621ec1c640f4a6d2a7694",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0
+    },
+    "NSShort.Positive": {
+      "fingerprint": {
+        "source_sha256": "e54e3cc9c2b24d617259c0d0e06475c3758ce7d7c66440dc4e99526dc840b0a6",
+        "imports": {
+          "NSShort.Rectangle": "bab5ff86c3a30fa4ff52ae267a47b138c6093b13928621ec1c640f4a6d2a7694"
+        },
+        "compiler": "12f2fa14016363697cdb4506439756bbd1bdff86bbe0e762c31445a11f9f58fa",
+        "args": [
+          "-j2",
+          "-DrelaxedAutoImplicit=false",
+          "-o",
+          "<build>\\NSShort\\Positive.olean",
+          "NSShort/Positive.lean"
+        ]
+      },
+      "exit": 0,
+      "seconds": 22.25,
+      "olean_sha256": "14623f7c6e506a1dbed71d0d13bbc182ccbc2ad39b1ea5d486567bbbdeaead74",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0
+    },
+    "NSShort.Main": {
+      "fingerprint": {
+        "source_sha256": "3e7981182dd179ff49cbd2a0cfa07baeccf641711accc7bb5aa887d36bd2b8dd",
+        "imports": {
+          "NSShort.Positive": "14623f7c6e506a1dbed71d0d13bbc182ccbc2ad39b1ea5d486567bbbdeaead74"
+        },
+        "compiler": "12f2fa14016363697cdb4506439756bbd1bdff86bbe0e762c31445a11f9f58fa",
+        "args": [
+          "-j2",
+          "-DrelaxedAutoImplicit=false",
+          "-o",
+          "<build>\\NSShort\\Main.olean",
+          "NSShort/Main.lean"
+        ]
+      },
+      "exit": 0,
+      "seconds": 15.86,
+      "olean_sha256": "e1216ae52994da4f63f078af99979dc22de8f521777db41109cc30238be8331d",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0
+    },
+    "NSShort.Equality": {
+      "fingerprint": {
+        "source_sha256": "839f1f4265f549425d0581b5280691064962924f2b29acd88859f4d48d3bbc2c",
+        "imports": {
+          "NSShort.Main": "e1216ae52994da4f63f078af99979dc22de8f521777db41109cc30238be8331d"
+        },
+        "compiler": "12f2fa14016363697cdb4506439756bbd1bdff86bbe0e762c31445a11f9f58fa",
+        "args": [
+          "-j2",
+          "-DrelaxedAutoImplicit=false",
+          "-o",
+          "<build>\\NSShort\\Equality.olean",
+          "NSShort/Equality.lean"
+        ]
+      },
+      "exit": 0,
+      "seconds": 16.72,
+      "olean_sha256": "e272500f4760f00816cbce6acd4ff343f38c4db5c2a64fa91c07fe102858a997",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0
+    },
+    "NSShort.Pattern": {
+      "fingerprint": {
+        "source_sha256": "a8d3317e605817184c86aea66a641e528eaf0340b42a524585f5d4a1a406f204",
+        "imports": {
+          "NSShort.Equality": "e272500f4760f00816cbce6acd4ff343f38c4db5c2a64fa91c07fe102858a997"
+        },
+        "compiler": "12f2fa14016363697cdb4506439756bbd1bdff86bbe0e762c31445a11f9f58fa",
+        "args": [
+          "-j2",
+          "-DrelaxedAutoImplicit=false",
+          "-o",
+          "<build>\\NSShort\\Pattern.olean",
+          "NSShort/Pattern.lean"
+        ]
+      },
+      "exit": 0,
+      "seconds": 17.01,
+      "olean_sha256": "d019bd8c74ed94673f2451f177532099ccaaa18462536269c2853708f041f285",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0
+    },
+    "NSShort.FiniteTest": {
+      "fingerprint": {
+        "source_sha256": "abd970b6085f3631d5907c1cc9ec6f8a20653b7948c848b764e63fb4e4c8a0d4",
+        "imports": {
+          "NSShort.Pattern": "d019bd8c74ed94673f2451f177532099ccaaa18462536269c2853708f041f285"
+        },
+        "compiler": "12f2fa14016363697cdb4506439756bbd1bdff86bbe0e762c31445a11f9f58fa",
+        "args": [
+          "-j2",
+          "-DrelaxedAutoImplicit=false",
+          "-o",
+          "<build>\\NSShort\\FiniteTest.olean",
+          "NSShort/FiniteTest.lean"
+        ]
+      },
+      "exit": 0,
+      "seconds": 18.08,
+      "olean_sha256": "238ec168d172c0979eefaab4773c10c0431ee465f6d42a836fa9c4f983cce4e0",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0
+    },
+    "NSShort.HeightTest": {
+      "fingerprint": {
+        "source_sha256": "b566b322aa78b1d3dbdd76a32d963661b7bc87af3ac70dd9d33eecead3d0c4d1",
+        "imports": {
+          "NSShort.FiniteTest": "238ec168d172c0979eefaab4773c10c0431ee465f6d42a836fa9c4f983cce4e0"
+        },
+        "compiler": "12f2fa14016363697cdb4506439756bbd1bdff86bbe0e762c31445a11f9f58fa",
+        "args": [
+          "-j2",
+          "-DrelaxedAutoImplicit=false",
+          "-o",
+          "<build>\\NSShort\\HeightTest.olean",
+          "NSShort/HeightTest.lean"
+        ]
+      },
+      "exit": 0,
+      "seconds": 16.19,
+      "olean_sha256": "e70c004dae77936e5a730c47104f5ac5891ed406652434a7066d6c36643c61f3",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0
+    },
+    "NSShort": {
+      "fingerprint": {
+        "source_sha256": "0b2ce4438882df9a7afd78120b125afd9d94b53f552c228cd1505b2aa2c671a6",
+        "imports": {
+          "NSShort.HeightTest": "e70c004dae77936e5a730c47104f5ac5891ed406652434a7066d6c36643c61f3"
+        },
+        "compiler": "12f2fa14016363697cdb4506439756bbd1bdff86bbe0e762c31445a11f9f58fa",
+        "args": [
+          "-j2",
+          "-DrelaxedAutoImplicit=false",
+          "-o",
+          "<build>\\NSShort.olean",
+          "NSShort.lean"
+        ]
+      },
+      "exit": 0,
+      "seconds": 15.62,
+      "olean_sha256": "6b274e328c68745efda03ba4a0934f432164a5d584f60f273dd5fcc91a5cfad4",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0
+    },
+    "Audit": {
+      "fingerprint": {
+        "source_sha256": "bf643de89c672c74e1a94809398f32aae90a92e2875f597179d28af591371853",
+        "imports": {
+          "NSShort": "6b274e328c68745efda03ba4a0934f432164a5d584f60f273dd5fcc91a5cfad4"
+        },
+        "compiler": "12f2fa14016363697cdb4506439756bbd1bdff86bbe0e762c31445a11f9f58fa",
+        "args": [
+          "-j2",
+          "-DrelaxedAutoImplicit=false",
+          "-o",
+          "<build>\\Audit.olean",
+          "Audit.lean"
+        ]
+      },
+      "exit": 0,
+      "seconds": 16.36,
+      "olean_sha256": "c43962e89d49ae9932d76e0784b278cc760ffffefd840dc593d91b4adbbc98b8",
+      "log_sha256": "d2f23a6c5c658fa720d9876e0d3c0280033b981c609ce052748230d5092a6460",
+      "warnings": 0
+    }
+  },
+  "axioms": {
+    "NSShort.ns_sharp_short": "propext, Classical.choice, Quot.sound",
+    "NSShort.positive_bound": "propext, Classical.choice, Quot.sound",
+    "NSShort.p2_strong_short": "propext, Classical.choice, Quot.sound",
+    "NSShort.p3_strong_short": "propext, Classical.choice, Quot.sound",
+    "NSShort.defect_two_bound": "propext, Classical.choice, Quot.sound",
+    "NSShort.equality_pattern": "propext, Classical.choice, Quot.sound",
+    "NSShort.finite_test": "propext, Classical.choice, Quot.sound",
+    "NSShort.finite_test_exists": "propext, Classical.choice, Quot.sound",
+    "NSShort.staircase_tags": "propext, Classical.choice, Quot.sound",
+    "NSShort.gap_identity": "propext, Classical.choice, Quot.sound",
+    "NSShort.mono_gap": "propext, Classical.choice, Quot.sound",
+    "NSShort.mono_equality_iff": "propext, Classical.choice, Quot.sound",
+    "NSShort.Tie.generator_count": "propext, Classical.choice, Quot.sound",
+    "NSShort.Tie.socle_count": "propext, Classical.choice, Quot.sound",
+    "NSShort.Tie.gap_identity": "propext, Classical.choice, Quot.sound",
+    "NSShort.Tie.equality_iff": "propext, Classical.choice, Quot.sound",
+    "NSShort.Tie.top_ideal": "propext, Classical.choice, Quot.sound",
+    "NSShort.Tie.extra_iff": "propext, Classical.choice, Quot.sound",
+    "NSShort.Tie.top_slice": "propext, Classical.choice, Quot.sound",
+    "NSShort.Tie.top_extra": "propext, Classical.choice, Quot.sound",
+    "NSShort.Tie.extra_eq_corners": "propext, Classical.choice, Quot.sound",
+    "NSShort.Tie.rectangular": "propext, Classical.choice, Quot.sound",
+    "NSShort.Tie.slice_rectangle": "propext, Classical.choice, Quot.sound",
+    "NSShort.Tie.one_corner": "propext, Classical.choice, Quot.sound",
+    "NSShort.Tie.wrapped_gap": "propext, Classical.choice, Quot.sound",
+    "NSShort.betti_candidates": "propext, Classical.choice, Quot.sound",
+    "NSShort.Tie.mixed_opposite": "propext, Classical.choice, Quot.sound",
+    "NSShort.Tie.mixed_cancel": "propext, Classical.choice, Quot.sound",
+    "NSShort.Tie.height_bounds": "propext, Classical.choice, Quot.sound",
+    "NSShort.Tie.top_rectangle": "propext, Classical.choice, Quot.sound",
+    "NSShort.Tie.shifted_rectangle": "propext, Classical.choice, Quot.sound",
+    "NSShort.Tie.two_rectangles": "propext, Classical.choice, Quot.sound",
+    "NSShort.Tie.unique_corner": "propext, Classical.choice, Quot.sound",
+    "NSShort.Tie.corner_set": "propext, Classical.choice, Quot.sound",
+    "NSShort.Tie.corner_count": "propext, Classical.choice, Quot.sound",
+    "NSShort.Tie.gap_by_height": "propext, Classical.choice, Quot.sound",
+    "NSShort.Tie.equality_by_height": "propext, Classical.choice, Quot.sound",
+    "NSShort.Tie.no_loss": "propext, Classical.choice, Quot.sound",
+    "NSShort.one_wrap_swap": "propext, Classical.choice, Quot.sound",
+    "NSShort.TestCycle.orient": "propext, Classical.choice, Quot.sound",
+    "NSShort.CycleFrame.tie_of_weight": "propext, Classical.choice, Quot.sound",
+    "NSShort.CycleFrame.orientation": "propext, Classical.choice, Quot.sound",
+    "NSShort.CycleFrame.gap": "propext, Classical.choice, Quot.sound",
+    "NSShort.CycleFrame.height_iff_equality": "propext, Classical.choice, Quot.sound",
+    "NSShort.cycle_test_iff_height": "propext, Classical.choice, Quot.sound",
+    "NSShort.finite_height_test": "propext, Classical.choice, Quot.sound"
+  }
+}

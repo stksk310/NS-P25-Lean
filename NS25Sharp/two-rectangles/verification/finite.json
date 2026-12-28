@@ -1,0 +1,259 @@
+{
+  "largest_generator_at_most": 42,
+  "counts": {
+    "semigroups": 35545,
+    "monomial_pivots": 56000,
+    "assigned_tags": 210226,
+    "gap_checks": 70440,
+    "positive": 2676,
+    "positive_pivots": 9316,
+    "equality": 1491,
+    "two_rectangles": 5869,
+    "cycle_shorter": 4499,
+    "top_standard_points": 32144,
+    "translated_points": 20104,
+    "extra_corners": 1370,
+    "cycle_pivots": 5124,
+    "cycle_equality": 1482,
+    "positive_same": 1222,
+    "mixed_cancellations": 278,
+    "cycle_same": 148,
+    "zero_equality": 9
+  },
+  "examples": {
+    "cycle": {
+      "weights": [
+        11,
+        8,
+        7,
+        9
+      ],
+      "a": 2,
+      "b": 1,
+      "c": 1,
+      "p": 2,
+      "h": 2,
+      "L": 2,
+      "second_height": 1,
+      "N": 0,
+      "U": 0,
+      "rho": 4,
+      "t": 3,
+      "top": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "translated": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "initial": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ]
+      ]
+    },
+    "positive": {
+      "weights": [
+        21,
+        15,
+        10,
+        14
+      ],
+      "a": 2,
+      "b": 3,
+      "c": 0,
+      "p": 2,
+      "h": 3,
+      "L": 3,
+      "second_height": 3,
+      "N": 1,
+      "U": 0,
+      "rho": 3,
+      "t": 1,
+      "top": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "translated": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "initial": [
+        [
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          5,
+          0
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ]
+      ]
+    },
+    "tag": {
+      "slices": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "P": [
+        1,
+        1,
+        2
+      ],
+      "generator": [
+        2,
+        0,
+        1
+      ],
+      "direction": "x"
+    }
+  }
+}

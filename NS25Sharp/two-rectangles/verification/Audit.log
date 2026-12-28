@@ -1,0 +1,518 @@
+NSShort.ns_sharp_short : ∀ (Gamma : NS25Lean.NumericalSemigroup),
+  NS25Lean.CoarseP25.HasEmbeddingDimensionFour Gamma →
+    Gamma.asRelativeIdeal.idealType ≤ NS25Lean.Presentation.rho Gamma - 1
+@NSShort.positive_bound : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma},
+  (∀ (i : Fin 4), 0 < NS25Lean.L2C.internalLoad B i) →
+    Gamma.asRelativeIdeal.idealType + 2 ≤ NS25Lean.Presentation.rho Gamma
+@NSShort.p2_strong_short : ∀ {Gamma : NS25Lean.NumericalSemigroup} (M : NS25Lean.L2B.MultiplicityBase Gamma),
+  NS25Lean.L2B.chosenDefect M.base = 2 → Gamma.asRelativeIdeal.idealType ≤ NS25Lean.Presentation.rho Gamma - 2
+@NSShort.p3_strong_short : ∀ {Gamma : NS25Lean.NumericalSemigroup} (M : NS25Lean.L2B.MultiplicityBase Gamma),
+  NS25Lean.L2B.chosenDefect M.base = 3 → Gamma.asRelativeIdeal.idealType ≤ NS25Lean.Presentation.rho Gamma - 2
+@NSShort.defect_two_bound : ∀ {Gamma : NS25Lean.NumericalSemigroup} (B : NS25Lean.ChosenBase.Data Gamma),
+  2 ≤ NS25Lean.L2B.chosenDefect B → Gamma.asRelativeIdeal.idealType + 2 ≤ NS25Lean.Presentation.rho Gamma
+@NSShort.equality_pattern : ∀ {Gamma : NS25Lean.NumericalSemigroup} (B : NS25Lean.ChosenBase.Data Gamma),
+  Gamma.asRelativeIdeal.idealType + 1 = NS25Lean.Presentation.rho Gamma →
+    (∀ (i : Fin 4), NS25Lean.L2B.chosenDefect (NS25Lean.L2C.atPivot B i) = NS25Lean.L2C.internalLoad B i) ∧
+      (∀ (d : ℕ), NS25Lean.L2C.Betti B d → Nat.card (NS25Lean.L2C.FactorizationFiber B d) = 2) ∧
+        ((∀ (i : Fin 4), NS25Lean.L2C.internalLoad B i = 0) ∨
+          ∃ i, NS25Lean.L2C.internalLoad B i = 0 ∧ ∀ (j : Fin 4), j ≠ i → NS25Lean.L2C.internalLoad B j = 1)
+@NSShort.finite_test : ∀ {Gamma : NS25Lean.NumericalSemigroup} (B : NS25Lean.ChosenBase.Data Gamma) (w : Fin 4),
+  Gamma.asRelativeIdeal.idealType + 1 = NS25Lean.Presentation.rho Gamma ↔
+    (∃ F, F.w = w ∧ NSShort.TestMono B F) ∨ ∃ F a, F.w = w ∧ NSShort.TestCycle B F a
+@NSShort.finite_test_exists : ∀ {Gamma : NS25Lean.NumericalSemigroup} (B : NS25Lean.ChosenBase.Data Gamma),
+  Gamma.asRelativeIdeal.idealType + 1 = NS25Lean.Presentation.rho Gamma ↔ ∃ F, NSShort.TestMono B F
+@NSShort.staircase_tags : ∀ {I : ℕ → ℕ → ℕ → Prop},
+  NSShort.UpClosed I →
+    ¬I 0 0 0 →
+      (∃ n, I 0 n 0) →
+        (∃ n, I 0 0 n) →
+          (NSShort.MinGen I).Finite →
+            (NSShort.Tags I).Finite ∧
+              (NSShort.Tags I).ncard + 2 = (NSShort.MinGen I).ncard + (NSShort.FullGen I).ncard ∧
+                ∃ f,
+                  Set.MapsTo f (NSShort.Soc I) (NSShort.Tags I) ∧
+                    Set.InjOn f (NSShort.Soc I) ∧ (NSShort.Tags I \ f '' NSShort.Soc I).ncard = NSShort.unusedTags I
+@NSShort.gap_identity : ∀ {I : ℕ → ℕ → ℕ → Prop} {ρ t W N : ℕ},
+  (NSShort.MinGen I).ncard = ρ + W →
+    (NSShort.Soc I).ncard = t + N →
+      (NSShort.Soc I).ncard + 2 ≤ (NSShort.MinGen I).ncard + (NSShort.FullGen I).ncard →
+        ↑ρ - 1 - ↑t = 1 - ↑(NSShort.FullGen I).ncard - ↑W + ↑(NSShort.unusedTags I) + ↑N
+@NSShort.mono_gap : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma} {F : NSShort.Frame},
+  NS25Lean.L2C.internalLoad B F.w = 0 →
+    ↑(NS25Lean.Presentation.rho Gamma) - 1 - ↑Gamma.asRelativeIdeal.idealType =
+      1 - ↑(NSShort.FullGen (NSShort.J B F)).ncard + ↑(NSShort.unusedTags (NSShort.J B F))
+@NSShort.mono_equality_iff : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame},
+  NS25Lean.L2C.internalLoad B F.w = 0 →
+    (Gamma.asRelativeIdeal.idealType + 1 = NS25Lean.Presentation.rho Gamma ↔
+      (NSShort.FullGen (NSShort.J B F)).ncard = 1 ∧ NSShort.Saturated (NSShort.J B F))
+@NSShort.Tie.generator_count : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a b c : ℕ},
+  NSShort.Tie B F a b c →
+    (NSShort.Wrap B F a).Finite →
+      (NSShort.MinGen (NSShort.Ini B F a)).ncard = NS25Lean.Presentation.rho Gamma + (NSShort.Wrap B F a).ncard
+@NSShort.Tie.socle_count : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a b c : ℕ},
+  NSShort.Tie B F a b c →
+    (NSShort.Wrap B F a).Finite →
+      (NSShort.Soc (NSShort.Ini B F a)).ncard =
+        Gamma.asRelativeIdeal.idealType +
+          (NSShort.Soc (NSShort.Ini B F a) \ NSShort.TrueSoc B F (NSShort.Ini B F a)).ncard
+@NSShort.Tie.gap_identity : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a b c : ℕ},
+  NSShort.Tie B F a b c →
+    (NSShort.Wrap B F a).Finite →
+      ↑(NS25Lean.Presentation.rho Gamma) - 1 - ↑Gamma.asRelativeIdeal.idealType =
+        1 - ↑(NSShort.FullGen (NSShort.Ini B F a)).ncard - ↑(NSShort.Wrap B F a).ncard +
+            ↑(NSShort.unusedTags (NSShort.Ini B F a)) +
+          ↑(NSShort.Soc (NSShort.Ini B F a) \ NSShort.TrueSoc B F (NSShort.Ini B F a)).ncard
+@NSShort.Tie.equality_iff : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a b c : ℕ},
+  NSShort.Tie B F a b c →
+    NSShort.FullGen (NSShort.Ini B F a) = ∅ →
+      (NSShort.Wrap B F a).Finite →
+        (NSShort.Wrap B F a).ncard ≤ 1 →
+          (Gamma.asRelativeIdeal.idealType + 1 = NS25Lean.Presentation.rho Gamma ↔
+            (NSShort.Wrap B F a).ncard = 1 ∧
+              (NSShort.Soc (NSShort.Ini B F a) \ NSShort.TrueSoc B F (NSShort.Ini B F a)).ncard = 0 ∧
+                NSShort.Saturated (NSShort.Ini B F a))
+@NSShort.Tie.top_ideal : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a b c : ℕ},
+  NSShort.Tie B F a b c → ∀ (u v : ℕ), NSShort.Ini B F a (a - 1) u v ↔ NSShort.Tie.SliceIdeal B F a u v
+@NSShort.Tie.extra_iff : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a b c : ℕ},
+  NSShort.Tie B F a b c →
+    ∀ {r u v : ℕ},
+      (r, u, v) ∈ NSShort.Soc (NSShort.Ini B F a) →
+        ((r, u, v) ∉ NSShort.TrueSoc B F (NSShort.Ini B F a) ↔ r = a - 1 ∧ ¬NSShort.Ini B F a 0 (b + u) (c + v))
+@NSShort.Tie.top_slice : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a b c : ℕ},
+  NSShort.Tie B F a b c →
+    (∀ (i : Fin 4), 0 < NS25Lean.L2C.internalLoad B i) →
+      NSShort.Sing B F.x a →
+        (0 < c ∧ ∀ (i j : Fin 4), ¬NSShort.Pair B i j) ∨ c = 0 ∧ NSShort.Pair B F.w F.z →
+          (NSShort.Wrap B F a).Subsingleton →
+            ∀ {m : ℕ},
+              (0, b + m, c) ∈ NSShort.Wrap B F a →
+                0 < m → ∀ (u v : ℕ), NSShort.Ini B F a (a - 1) u v ↔ NSShort.Ini B F a 0 (b + u) (c + v)
+@NSShort.Tie.top_extra : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a b c : ℕ},
+  NSShort.Tie B F a b c →
+    (∀ (i : Fin 4), 0 < NS25Lean.L2C.internalLoad B i) →
+      NSShort.Sing B F.x a →
+        (0 < c ∧ ∀ (i j : Fin 4), ¬NSShort.Pair B i j) ∨ c = 0 ∧ NSShort.Pair B F.w F.z →
+          (NSShort.Wrap B F a).Subsingleton →
+            ∀ {m : ℕ},
+              (0, b + m, c) ∈ NSShort.Wrap B F a →
+                0 < m →
+                  ∀ (u v : ℕ),
+                    (a - 1, u, v) ∈ NSShort.Soc (NSShort.Ini B F a) →
+                      (a - 1, u, v) ∉ NSShort.TrueSoc B F (NSShort.Ini B F a)
+@NSShort.Tie.extra_eq_corners : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a b c : ℕ},
+  NSShort.Tie B F a b c →
+    (∀ (i : Fin 4), 0 < NS25Lean.L2C.internalLoad B i) →
+      NSShort.Sing B F.x a →
+        (0 < c ∧ ∀ (i j : Fin 4), ¬NSShort.Pair B i j) ∨ c = 0 ∧ NSShort.Pair B F.w F.z →
+          (NSShort.Wrap B F a).Subsingleton →
+            ∀ {m : ℕ},
+              (0, b + m, c) ∈ NSShort.Wrap B F a →
+                0 < m →
+                  NSShort.Soc (NSShort.Ini B F a) \ NSShort.TrueSoc B F (NSShort.Ini B F a) =
+                    (fun s => (a - 1, s)) '' NSShort.Tie.Corners B F a
+@NSShort.Tie.rectangular : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a b c : ℕ},
+  NSShort.Tie B F a b c →
+    (∀ (i : Fin 4), 0 < NS25Lean.L2C.internalLoad B i) →
+      NSShort.Sing B F.x a →
+        (0 < c ∧ ∀ (i j : Fin 4), ¬NSShort.Pair B i j) ∨ c = 0 ∧ NSShort.Pair B F.w F.z →
+          (NSShort.Wrap B F a).Subsingleton →
+            ∀ {m : ℕ},
+              (0, b + m, c) ∈ NSShort.Wrap B F a →
+                0 < m →
+                  ∀ (u v : ℕ),
+                    NSShort.Tie.SliceIdeal B F a u v ↔
+                      NSShort.Tie.SliceIdeal B F a u 0 ∨ NSShort.Tie.SliceIdeal B F a 0 v
+@NSShort.Tie.slice_rectangle : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a b c : ℕ},
+  NSShort.Tie B F a b c →
+    (∀ (i : Fin 4), 0 < NS25Lean.L2C.internalLoad B i) →
+      NSShort.Sing B F.x a →
+        (0 < c ∧ ∀ (i j : Fin 4), ¬NSShort.Pair B i j) ∨ c = 0 ∧ NSShort.Pair B F.w F.z →
+          (NSShort.Wrap B F a).Subsingleton →
+            ∀ {m : ℕ},
+              (0, b + m, c) ∈ NSShort.Wrap B F a →
+                0 < m →
+                  ∃ h,
+                    0 < h ∧
+                      ∀ (u d : ℕ),
+                        (NSShort.Ini B F a (a - 1) u d ↔ NSShort.Tie.SliceIdeal B F a u d) ∧
+                          (NSShort.Tie.SliceIdeal B F a u d ↔ NSShort.Ini B F a 0 (b + u) (c + d)) ∧
+                            (NSShort.Tie.SliceIdeal B F a u d ↔ m ≤ u ∨ h ≤ d)
+@NSShort.Tie.one_corner : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a b c : ℕ},
+  NSShort.Tie B F a b c →
+    (∀ (u v : ℕ),
+        NSShort.Tie.SliceIdeal B F a u v ↔ NSShort.Tie.SliceIdeal B F a u 0 ∨ NSShort.Tie.SliceIdeal B F a 0 v) →
+      (NSShort.Tie.Corners B F a).ncard = 1
+@NSShort.Tie.wrapped_gap : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a b c : ℕ},
+  NSShort.Tie B F a b c →
+    (∀ (i : Fin 4), 0 < NS25Lean.L2C.internalLoad B i) →
+      NSShort.Sing B F.x a →
+        (0 < c ∧ ∀ (i j : Fin 4), ¬NSShort.Pair B i j) ∨ c = 0 ∧ NSShort.Pair B F.w F.z →
+          (NSShort.Wrap B F a).Subsingleton →
+            ∀ {m : ℕ},
+              (0, b + m, c) ∈ NSShort.Wrap B F a →
+                0 < m →
+                  ↑(NS25Lean.Presentation.rho Gamma) - 1 - ↑Gamma.asRelativeIdeal.idealType =
+                      ↑(NSShort.unusedTags (NSShort.Ini B F a)) + 1 ∧
+                    (NSShort.Soc (NSShort.Ini B F a) \ NSShort.TrueSoc B F (NSShort.Ini B F a)).ncard = 1
+@NSShort.betti_candidates : ∀ {Gamma : NS25Lean.NumericalSemigroup} (B : NS25Lean.ChosenBase.Data Gamma) (w : Fin 4)
+  (d : ℕ),
+  NS25Lean.L2C.Betti B d →
+    ∃ j,
+      j ≠ w ∧
+        ∃ s ∈ NS25Lean.FourGeneratedBridge.aperySet Gamma.toAddSubmonoid (NS25Lean.L2C.weights B w),
+          d = s + NS25Lean.L2C.weights B j
+@NSShort.Tie.mixed_opposite : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a b c m : ℕ},
+  NSShort.Tie B F a b c →
+    0 < c ∨ NSShort.Pair B F.w F.z →
+      (NSShort.Wrap B F a).Subsingleton →
+        (0, b + m, c) ∈ NSShort.Wrap B F a →
+          0 < m →
+            ∀ {i j : ℕ},
+              (0, i, j) ∈ NSShort.MinGen (NSShort.J B F) →
+                0 < i →
+                  0 < j →
+                    i < b + m →
+                      ∃ q, (NS25Lean.L2C.weight B) q = (NS25Lean.L2C.weight B) (F.tri (0, i, j)) ∧ 0 < q F.w ∧ 0 < q F.x
+@NSShort.Tie.mixed_cancel : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a b c m : ℕ},
+  NSShort.Tie B F a b c →
+    0 < c ∨ NSShort.Pair B F.w F.z →
+      (NSShort.Wrap B F a).Subsingleton →
+        (0, b + m, c) ∈ NSShort.Wrap B F a →
+          0 < m →
+            ∀ {i j : ℕ},
+              (0, i, j) ∈ NSShort.MinGen (NSShort.J B F) → 0 < i → i < b + m → c < j ∧ NSShort.J B F (a - 1) 0 (j - c)
+@NSShort.Tie.height_bounds : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a b c : ℕ},
+  NSShort.Tie B F a b c →
+    0 < NSShort.Tie.height B F a ∧ c < NSShort.Tie.zLimit B F ∧ NSShort.Tie.height B F a ≤ NSShort.Tie.zLimit B F
+@NSShort.Tie.top_rectangle : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a b c m : ℕ},
+  NSShort.Tie B F a b c →
+    0 < c ∨ NSShort.Pair B F.w F.z →
+      (NSShort.Wrap B F a).Subsingleton →
+        (0, b + m, c) ∈ NSShort.Wrap B F a →
+          0 < m →
+            NSShort.FullGen (NSShort.Ini B F a) = ∅ →
+              ∀ (u d : ℕ), NSShort.Tie.SliceIdeal B F a u d ↔ m ≤ u ∨ NSShort.Tie.height B F a ≤ d
+@NSShort.Tie.shifted_rectangle : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a b c m : ℕ},
+  NSShort.Tie B F a b c →
+    0 < c ∨ NSShort.Pair B F.w F.z →
+      (NSShort.Wrap B F a).Subsingleton →
+        (0, b + m, c) ∈ NSShort.Wrap B F a →
+          0 < m →
+            ∀ (u d : ℕ),
+              NSShort.Ini B F a 0 (b + u) (c + d) ↔
+                m ≤ u ∨ min (NSShort.Tie.height B F a) (NSShort.Tie.zLimit B F - c) ≤ d
+@NSShort.Tie.two_rectangles : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a b c m : ℕ},
+  NSShort.Tie B F a b c →
+    0 < c ∨ NSShort.Pair B F.w F.z →
+      (NSShort.Wrap B F a).Subsingleton →
+        (0, b + m, c) ∈ NSShort.Wrap B F a →
+          0 < m →
+            NSShort.FullGen (NSShort.Ini B F a) = ∅ →
+              ∀ (u d : ℕ),
+                (NSShort.Ini B F a (a - 1) u d ↔ NSShort.Tie.SliceIdeal B F a u d) ∧
+                  (NSShort.Tie.SliceIdeal B F a u d ↔ m ≤ u ∨ NSShort.Tie.height B F a ≤ d) ∧
+                    (NSShort.Ini B F a 0 (b + u) (c + d) ↔
+                      m ≤ u ∨ min (NSShort.Tie.height B F a) (NSShort.Tie.zLimit B F - c) ≤ d)
+@NSShort.Tie.unique_corner : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a b c m : ℕ},
+  NSShort.Tie B F a b c →
+    0 < c ∨ NSShort.Pair B F.w F.z →
+      (NSShort.Wrap B F a).Subsingleton →
+        (0, b + m, c) ∈ NSShort.Wrap B F a →
+          0 < m →
+            NSShort.FullGen (NSShort.Ini B F a) = ∅ →
+              NSShort.Tie.Corners B F a = {(m - 1, NSShort.Tie.height B F a - 1)}
+@NSShort.Tie.corner_set : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a b c m : ℕ},
+  NSShort.Tie B F a b c →
+    0 < c ∨ NSShort.Pair B F.w F.z →
+      (NSShort.Wrap B F a).Subsingleton →
+        (0, b + m, c) ∈ NSShort.Wrap B F a →
+          0 < m →
+            NSShort.FullGen (NSShort.Ini B F a) = ∅ →
+              NSShort.Soc (NSShort.Ini B F a) \ NSShort.TrueSoc B F (NSShort.Ini B F a) =
+                if c + NSShort.Tie.height B F a ≤ NSShort.Tie.zLimit B F then
+                  {(a - 1, m - 1, NSShort.Tie.height B F a - 1)}
+                else ∅
+@NSShort.Tie.corner_count : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a b c m : ℕ},
+  NSShort.Tie B F a b c →
+    0 < c ∨ NSShort.Pair B F.w F.z →
+      (NSShort.Wrap B F a).Subsingleton →
+        (0, b + m, c) ∈ NSShort.Wrap B F a →
+          0 < m →
+            NSShort.FullGen (NSShort.Ini B F a) = ∅ →
+              (NSShort.Soc (NSShort.Ini B F a) \ NSShort.TrueSoc B F (NSShort.Ini B F a)).ncard =
+                if c + NSShort.Tie.height B F a ≤ NSShort.Tie.zLimit B F then 1 else 0
+@NSShort.Tie.gap_by_height : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a b c m : ℕ},
+  NSShort.Tie B F a b c →
+    0 < c ∨ NSShort.Pair B F.w F.z →
+      (NSShort.Wrap B F a).Subsingleton →
+        (0, b + m, c) ∈ NSShort.Wrap B F a →
+          0 < m →
+            NSShort.FullGen (NSShort.Ini B F a) = ∅ →
+              ↑(NS25Lean.Presentation.rho Gamma) - 1 - ↑Gamma.asRelativeIdeal.idealType =
+                ↑(NSShort.unusedTags (NSShort.Ini B F a)) +
+                  if c + NSShort.Tie.height B F a ≤ NSShort.Tie.zLimit B F then 1 else 0
+@NSShort.Tie.equality_by_height : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a b c m : ℕ},
+  NSShort.Tie B F a b c →
+    0 < c ∨ NSShort.Pair B F.w F.z →
+      (NSShort.Wrap B F a).Subsingleton →
+        (0, b + m, c) ∈ NSShort.Wrap B F a →
+          0 < m →
+            NSShort.FullGen (NSShort.Ini B F a) = ∅ →
+              (Gamma.asRelativeIdeal.idealType + 1 = NS25Lean.Presentation.rho Gamma ↔
+                NSShort.unusedTags (NSShort.Ini B F a) = 0 ∧ NSShort.Tie.zLimit B F < c + NSShort.Tie.height B F a)
+@NSShort.Tie.no_loss : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma} {F : NSShort.Frame}
+  {a b c : ℕ},
+  NSShort.Tie B F a b c →
+    (∀ (i : Fin 4), 0 < NS25Lean.L2C.internalLoad B i) →
+      NSShort.Sing B F.x a →
+        (0 < c ∧ ∀ (i j : Fin 4), ¬NSShort.Pair B i j) ∨ c = 0 ∧ NSShort.Pair B F.w F.z →
+          (NSShort.Wrap B F a).Subsingleton →
+            ∀ {m : ℕ},
+              (0, b + m, c) ∈ NSShort.Wrap B F a → 0 < m → c + NSShort.Tie.height B F a ≤ NSShort.Tie.zLimit B F
+@NSShort.one_wrap_swap : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a : ℕ}, (NSShort.Wrap B F a).ncard = 1 → (NSShort.Wrap B F.swap a).ncard = 1
+@NSShort.TestCycle.orient : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a : ℕ}, NSShort.TestCycle B F a → NSShort.CycleFrame B F.swap a
+@NSShort.CycleFrame.tie_of_weight : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a b c : ℕ},
+  NSShort.CycleFrame B F a →
+    0 < b →
+      a * NS25Lean.L2C.weights B F.x = b * NS25Lean.L2C.weights B F.y + c * NS25Lean.L2C.weights B F.z →
+        NSShort.Tie B F a b c
+@NSShort.CycleFrame.orientation : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a b c : ℕ},
+  NSShort.CycleFrame B F a →
+    NSShort.Tie B F a b c →
+      0 < c →
+        (NSShort.Wrap B F a).Subsingleton ∧
+          NSShort.FullGen (NSShort.Ini B F a) = ∅ ∧ ∃ m, (0, b + m, c) ∈ NSShort.Wrap B F a ∧ 0 < m
+@NSShort.CycleFrame.gap : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a b c : ℕ},
+  NSShort.CycleFrame B F a →
+    NSShort.Tie B F a b c →
+      0 < c →
+        ↑(NS25Lean.Presentation.rho Gamma) - 1 - ↑Gamma.asRelativeIdeal.idealType =
+          ↑(NSShort.unusedTags (NSShort.Ini B F a)) +
+            if c + NSShort.Tie.height B F a ≤ NSShort.Tie.zLimit B F then 1 else 0
+@NSShort.CycleFrame.height_iff_equality : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a b c : ℕ},
+  NSShort.CycleFrame B F a →
+    NSShort.Tie B F a b c →
+      0 < c →
+        (Gamma.asRelativeIdeal.idealType + 1 = NS25Lean.Presentation.rho Gamma ↔
+          NSShort.unusedTags (NSShort.Ini B F a) = 0 ∧ NSShort.Tie.zLimit B F < c + NSShort.Tie.height B F a)
+@NSShort.cycle_test_iff_height : ∀ {Gamma : NS25Lean.NumericalSemigroup} {B : NS25Lean.ChosenBase.Data Gamma}
+  {F : NSShort.Frame} {a : ℕ}, NSShort.TestCycle B F a ↔ NSShort.TestHeight B F.swap a
+@NSShort.finite_height_test : ∀ {Gamma : NS25Lean.NumericalSemigroup} (B : NS25Lean.ChosenBase.Data Gamma) (w : Fin 4),
+  Gamma.asRelativeIdeal.idealType + 1 = NS25Lean.Presentation.rho Gamma ↔
+    (∃ F, F.w = w ∧ NSShort.TestMono B F) ∨ ∃ F a, F.w = w ∧ NSShort.TestHeight B F a
+'NSShort.ns_sharp_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.positive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.p2_strong_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.p3_strong_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.defect_two_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.equality_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.finite_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.finite_test_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.staircase_tags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.gap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.mono_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.mono_equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.Tie.generator_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.Tie.socle_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.Tie.gap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.Tie.equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.Tie.top_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.Tie.extra_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.Tie.top_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.Tie.top_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.Tie.extra_eq_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.Tie.rectangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.Tie.slice_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.Tie.one_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.Tie.wrapped_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.betti_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.Tie.mixed_opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.Tie.mixed_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.Tie.height_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.Tie.top_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.Tie.shifted_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.Tie.two_rectangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.Tie.unique_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.Tie.corner_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.Tie.corner_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.Tie.gap_by_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.Tie.equality_by_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.Tie.no_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.one_wrap_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.TestCycle.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.CycleFrame.tie_of_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.CycleFrame.orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.CycleFrame.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.CycleFrame.height_iff_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.cycle_test_iff_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NSShort.finite_height_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof dependencies verified for NSShort.ns_sharp_short: [NSShort.mono_gap,
+ NSShort.Tie.no_loss,
+ NSShort.Tie.wrapped_gap,
+ NSShort.gap_identity,
+ NSShort.staircase_tags,
+ NSShort.Tie.gap_identity,
+ NSShort.Tie.generator_count,
+ NSShort.Tie.top_ideal,
+ NSShort.Tie.mixed_opposite,
+ NSShort.Tie.mixed_cancel,
+ NSShort.Tie.top_rectangle,
+ NSShort.Tie.shifted_rectangle,
+ NSShort.Tie.two_rectangles,
+ NSShort.Tie.unique_corner,
+ NSShort.Tie.extra_iff,
+ NSShort.Tie.corner_set,
+ NSShort.Tie.corner_count,
+ NSShort.Tie.gap_by_height]
+Proof dependencies verified for NSShort.positive_bound: [NSShort.Tie.no_loss,
+ NSShort.Tie.wrapped_gap,
+ NSShort.gap_identity,
+ NSShort.staircase_tags,
+ NSShort.Tie.gap_identity,
+ NSShort.Tie.generator_count,
+ NSShort.Tie.top_ideal,
+ NSShort.Tie.mixed_opposite,
+ NSShort.Tie.mixed_cancel,
+ NSShort.Tie.top_rectangle,
+ NSShort.Tie.shifted_rectangle,
+ NSShort.Tie.two_rectangles,
+ NSShort.Tie.unique_corner,
+ NSShort.Tie.extra_iff,
+ NSShort.Tie.corner_set,
+ NSShort.Tie.corner_count,
+ NSShort.Tie.gap_by_height]
+Proof dependencies verified for NSShort.equality_pattern: [NSShort.mono_gap,
+ NSShort.Tie.no_loss,
+ NSShort.Tie.wrapped_gap,
+ NSShort.gap_identity,
+ NSShort.staircase_tags,
+ NSShort.Tie.gap_identity,
+ NSShort.Tie.generator_count,
+ NSShort.Tie.top_ideal,
+ NSShort.Tie.mixed_opposite,
+ NSShort.Tie.mixed_cancel,
+ NSShort.Tie.top_rectangle,
+ NSShort.Tie.shifted_rectangle,
+ NSShort.Tie.two_rectangles,
+ NSShort.Tie.unique_corner,
+ NSShort.Tie.extra_iff,
+ NSShort.Tie.corner_set,
+ NSShort.Tie.corner_count,
+ NSShort.Tie.gap_by_height]
+Proof dependencies verified for NSShort.finite_test: [NSShort.Tie.equality_iff,
+ NSShort.mono_equality_iff,
+ NSShort.mono_gap,
+ NSShort.Tie.no_loss,
+ NSShort.Tie.wrapped_gap,
+ NSShort.gap_identity,
+ NSShort.staircase_tags,
+ NSShort.Tie.gap_identity,
+ NSShort.Tie.generator_count,
+ NSShort.Tie.top_ideal,
+ NSShort.Tie.mixed_opposite,
+ NSShort.Tie.mixed_cancel,
+ NSShort.Tie.top_rectangle,
+ NSShort.Tie.shifted_rectangle,
+ NSShort.Tie.two_rectangles,
+ NSShort.Tie.unique_corner,
+ NSShort.Tie.extra_iff,
+ NSShort.Tie.corner_set,
+ NSShort.Tie.corner_count,
+ NSShort.Tie.gap_by_height]
+Proof dependencies verified for NSShort.finite_test_exists: [NSShort.mono_gap,
+ NSShort.Tie.no_loss,
+ NSShort.Tie.wrapped_gap,
+ NSShort.gap_identity,
+ NSShort.staircase_tags,
+ NSShort.Tie.gap_identity,
+ NSShort.Tie.generator_count,
+ NSShort.Tie.top_ideal,
+ NSShort.Tie.mixed_opposite,
+ NSShort.Tie.mixed_cancel,
+ NSShort.Tie.top_rectangle,
+ NSShort.Tie.shifted_rectangle,
+ NSShort.Tie.two_rectangles,
+ NSShort.Tie.unique_corner,
+ NSShort.Tie.extra_iff,
+ NSShort.Tie.corner_set,
+ NSShort.Tie.corner_count,
+ NSShort.Tie.gap_by_height]
+Proof dependencies verified for NSShort.finite_height_test: [NSShort.cycle_test_iff_height,
+ NSShort.CycleFrame.gap,
+ NSShort.CycleFrame.orientation,
+ NSShort.CycleFrame.tie_of_weight,
+ NSShort.TestCycle.orient,
+ NSShort.one_wrap_swap,
+ NSShort.CycleFrame.height_iff_equality,
+ NSShort.Tie.equality_iff,
+ NSShort.mono_equality_iff,
+ NSShort.mono_gap,
+ NSShort.Tie.no_loss,
+ NSShort.Tie.wrapped_gap,
+ NSShort.gap_identity,
+ NSShort.staircase_tags,
+ NSShort.Tie.gap_identity,
+ NSShort.Tie.generator_count,
+ NSShort.Tie.top_ideal,
+ NSShort.Tie.mixed_opposite,
+ NSShort.Tie.mixed_cancel,
+ NSShort.Tie.top_rectangle,
+ NSShort.Tie.shifted_rectangle,
+ NSShort.Tie.two_rectangles,
+ NSShort.Tie.unique_corner,
+ NSShort.Tie.extra_iff,
+ NSShort.Tie.corner_set,
+ NSShort.Tie.corner_count,
+ NSShort.Tie.gap_by_height]
+Proof dependencies verified for NSShort.cycle_test_iff_height: [NSShort.CycleFrame.gap,
+ NSShort.CycleFrame.orientation,
+ NSShort.CycleFrame.tie_of_weight,
+ NSShort.TestCycle.orient,
+ NSShort.one_wrap_swap,
+ NSShort.CycleFrame.height_iff_equality,
+ NSShort.gap_identity,
+ NSShort.staircase_tags,
+ NSShort.Tie.gap_identity,
+ NSShort.Tie.generator_count,
+ NSShort.Tie.top_ideal,
+ NSShort.Tie.mixed_opposite,
+ NSShort.Tie.mixed_cancel,
+ NSShort.Tie.top_rectangle,
+ NSShort.Tie.shifted_rectangle,
+ NSShort.Tie.two_rectangles,
+ NSShort.Tie.unique_corner,
+ NSShort.Tie.extra_iff,
+ NSShort.Tie.corner_set,
+ NSShort.Tie.corner_count,
+ NSShort.Tie.gap_by_height]

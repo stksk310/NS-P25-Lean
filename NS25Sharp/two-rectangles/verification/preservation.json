@@ -1,0 +1,148 @@
+{
+  "base_zip_sha256": "b4c983cdb952ea04a50c8864c04b71ceeaaf10e53fd5771416696c6f15f995ba",
+  "base_payload_matches": true,
+  "base_audit_sha256": "be8b1662407dfc3270e7690a1ccc28fd2cae78d30869445c61a5fdad37e5b7ff",
+  "matching_checks_whitespace_normalized": [
+    "ns_sharp_short",
+    "positive_bound",
+    "p2_strong_short",
+    "p3_strong_short",
+    "defect_two_bound",
+    "equality_pattern",
+    "finite_test",
+    "finite_test_exists",
+    "staircase_tags",
+    "gap_identity",
+    "mono_gap",
+    "mono_equality_iff",
+    "Tie.generator_count",
+    "Tie.socle_count",
+    "Tie.gap_identity",
+    "Tie.equality_iff",
+    "Tie.top_ideal",
+    "Tie.extra_iff",
+    "Tie.top_slice",
+    "Tie.top_extra",
+    "Tie.extra_eq_corners",
+    "Tie.rectangular",
+    "Tie.slice_rectangle",
+    "Tie.one_corner",
+    "Tie.wrapped_gap",
+    "betti_candidates"
+  ],
+  "matching_definitions": [
+    "TestMono",
+    "TestCycle",
+    "Saturated",
+    "J",
+    "Ini",
+    "Wrap",
+    "FullGen",
+    "TrueSoc",
+    "Soc",
+    "MinGen",
+    "Tie",
+    "Sing",
+    "Pair",
+    "Avoid",
+    "Frame",
+    "SliceIdeal",
+    "Corners"
+  ],
+  "additional_checks": [
+    "Tie.mixed_opposite",
+    "Tie.mixed_cancel",
+    "Tie.height_bounds",
+    "Tie.top_rectangle",
+    "Tie.shifted_rectangle",
+    "Tie.two_rectangles",
+    "Tie.unique_corner",
+    "Tie.corner_set",
+    "Tie.corner_count",
+    "Tie.gap_by_height",
+    "Tie.equality_by_height",
+    "Tie.no_loss",
+    "one_wrap_swap",
+    "TestCycle.orient",
+    "CycleFrame.tie_of_weight",
+    "CycleFrame.orientation",
+    "CycleFrame.gap",
+    "CycleFrame.height_iff_equality",
+    "cycle_test_iff_height",
+    "finite_height_test"
+  ],
+  "audit_sha256": "d2f23a6c5c658fa720d9876e0d3c0280033b981c609ce052748230d5092a6460",
+  "lean_modules": 22,
+  "proof_paths": 7,
+  "warning_count": 0,
+  "finite_script_sha256": "bc3ab98c7d8c0d5c4a75fe7e414cdcd62ad9f9b4642f120234e4c72841a3431c",
+  "finite_results_sha256": "8366c67103ac022385ef5e1a778ef877e2d8a6a663efa67a2a30e7048f6a5ef2",
+  "pdf": {
+    "pages": 5,
+    "format": "A4, 11 pt",
+    "all_fonts_embedded": true,
+    "fonts": 15,
+    "warnings": 0,
+    "text_extents": [
+      {
+        "page": 1,
+        "all_text_bbox_pt": [
+          72.88,
+          36.07,
+          523.7,
+          809.81
+        ],
+        "body_bottom_pt": 741.39
+      },
+      {
+        "page": 2,
+        "all_text_bbox_pt": [
+          73.29,
+          36.07,
+          523.69,
+          809.81
+        ],
+        "body_bottom_pt": 770.21
+      },
+      {
+        "page": 3,
+        "all_text_bbox_pt": [
+          73.29,
+          36.07,
+          523.69,
+          809.81
+        ],
+        "body_bottom_pt": 746.68
+      },
+      {
+        "page": 4,
+        "all_text_bbox_pt": [
+          73.12,
+          36.07,
+          523.7,
+          809.81
+        ],
+        "body_bottom_pt": 764.5
+      },
+      {
+        "page": 5,
+        "all_text_bbox_pt": [
+          72.42,
+          36.07,
+          523.69,
+          809.81
+        ],
+        "body_bottom_pt": 760.08
+      }
+    ],
+    "sha256": "8aa9cf1ee25259d9845f960ca05b436ade992794d9226bce338644e5cd3c7f50",
+    "tex_sha256": "237ea459d611e376ee7e852a62f2d4ecf2d061f7b5d8610403e941a7e2ad1596",
+    "visual_review": [
+      "Definitions before theorem and equation (1)",
+      "Two slices and the x-tag for x^2 z, equation (2)",
+      "Pivot table and location of extra corners",
+      "Colon ideals, indicators and both worked diagrams",
+      "Height test, three-cycle and closing square"
+    ]
+  }
+}
