@@ -1,6 +1,6 @@
 # NS25Lean — sharp type bounds and finite equality classification
 
-> **Five-page proof on this branch** · [Manuscript](NS25Sharp/two-rectangles/output/pdf/NS25-SHARP.pdf) · [Lean and verification](NS25Sharp/two-rectangles/) · [日本語](NS25Sharp/two-rectangles/README_JA.md)
+> **Short proof on this branch (five pages and a page of sources)** · [Manuscript](NS25Sharp/two-rectangles/output/pdf/NS25-SHARP.pdf) · [Lean and verification](NS25Sharp/two-rectangles/) · [日本語](NS25Sharp/two-rectangles/README_JA.md)
 >
 > The short proof is an independent Lake project in `NS25Sharp/two-rectangles/lean`. The release documentation below describes the original NS25Lean project.
 
